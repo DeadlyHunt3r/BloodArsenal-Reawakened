@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "blood_arsenal_reawakened:seraphite_shard"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:seraphite_block",
+    "count": 1
+  }
+}

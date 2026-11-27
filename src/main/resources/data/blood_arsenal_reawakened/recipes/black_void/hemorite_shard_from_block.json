@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "blood_arsenal_reawakened:hemorite_block"
+    }
+  ],
+  "result": {
+    "item": "blood_arsenal_reawakened:hemorite_shard",
+    "count": 9
+  }
+}

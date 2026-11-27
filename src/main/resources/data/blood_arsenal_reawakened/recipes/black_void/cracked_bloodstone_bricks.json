@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "blood_arsenal_reawakened:bloodstone_bricks"
+  },
+  "result": "blood_arsenal_reawakened:cracked_bloodstone_bricks",
+  "experience": 0.1,
+  "cookingtime": 200
+}

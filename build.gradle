@@ -5,10 +5,10 @@ plugins {
 }
 
 group = package_group
-version = "${mod_version}+mc${mc_version}-b${build_number}"
+version = "${mod_version}+${codename}.${build_number}"
 
 base {
-    archivesName = mod_name
+    archivesName = "${mod_name}-forge-${mc_version}"
 }
 
 java {
@@ -20,29 +20,20 @@ repositories {
     mavenCentral()
     maven { url "https://maven.minecraftforge.net" }
 
-    // JEI – offizielles Repo
-    maven {
-        name = "Progwml6 JEI"
-        url = "https://dvs1.progwml6.com/files/maven"
-        content { includeGroup "mezz.jei" }
-    }
+    maven { url "https://maven.blamejared.com" }
 
-    // Patchouli etc. (JEI hier explizit ausschließen)
-    maven {
-        url = "https://maven.blamejared.com"
-        content { excludeGroup "mezz.jei" }
-    }
     maven { url "https://www.cursemaven.com" }
 }
 
 minecraft {
-
     mappings channel: 'official', version: mc_version
 
     runs {
         client {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
             args '--username', 'Dev'
             mods {
                 "${mod_id}" { source sourceSets.main }
@@ -51,6 +42,8 @@ minecraft {
         server {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
             mods {
                 "${mod_id}" { source sourceSets.main }
             }
@@ -80,15 +73,13 @@ sourceSets {
 dependencies {
     minecraft "net.minecraftforge:forge:${forge_artifact}"
 
-    // Patchouli
-    compileOnly "vazkii.patchouli:Patchouli:${patchouli_version}:api"
-    runtimeOnly  "vazkii.patchouli:Patchouli:${patchouli_version}"
+    compileOnly fg.deobf("curse.maven:bloodmagic-224791:5290993")
+    runtimeOnly  fg.deobf("curse.maven:bloodmagic-224791:5290993")
+    runtimeOnly  fg.deobf("vazkii.patchouli:Patchouli:1.20.1-84-FORGE")
 
-    // compileOnly "mezz.jei:jei-${jei_mc}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${jei_mc}-forge-api:${jei_version}"
-    // runtimeOnly  "mezz.jei:jei-${jei_mc}-forge:${jei_version}"
-
-   // curios / bloodmagic 
+    compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${jei_version}")
+    compileOnly fg.deobf("mezz.jei:jei-${mc_version}-forge-api:${jei_version}")
+    runtimeOnly fg.deobf("mezz.jei:jei-${mc_version}-forge:${jei_version}")
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -98,12 +89,11 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 processResources {
-
     def replaceProps = [
-        mod_id       : project.findProperty('mod_id'),
-        mod_name     : project.findProperty('mod_name'),
-        mod_version  : project.version,
-        mc_version   : project.findProperty('mc_version')
+        mod_id      : project.findProperty('mod_id'),
+        mod_name    : project.findProperty('mod_name'),
+        mod_version : project.version,
+        mc_version  : project.findProperty('mc_version')
     ]
     inputs.properties replaceProps
     filesMatching(['META-INF/mods.toml','pack.mcmeta']) {
@@ -124,6 +114,11 @@ jar {
         )
     }
     exclude "**/*.bat", "**/*.psd", "**/*.exe"
+    doLast {
+        def props = file('gradle.properties')
+        def next = (build_number as int) + 1
+        props.text = props.text.replaceFirst(/(?m)^build_number=\d+/, "build_number=${next}")
+    }
 }
 
 publishing {

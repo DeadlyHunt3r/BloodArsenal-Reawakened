@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "blood_arsenal_reawakened:block/abyssal_altar_top",
+    "side": "blood_arsenal_reawakened:block/abyssal_altar_side",
+    "bottom": "blood_arsenal_reawakened:block/chiseled_bloodstone"
+  }
+}

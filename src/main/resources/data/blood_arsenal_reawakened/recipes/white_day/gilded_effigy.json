@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SAS",
+    "ARA",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "blood_arsenal_reawakened:seraphite_shard"
+    },
+    "A": {
+      "item": "blood_arsenal_reawakened:aurelite_crystal"
+    },
+    "R": {
+      "item": "blood_arsenal_reawakened:radiant_crystal"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:gilded_effigy",
+    "count": 1
+  }
+}

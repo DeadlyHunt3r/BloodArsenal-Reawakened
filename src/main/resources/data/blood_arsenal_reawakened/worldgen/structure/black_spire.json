@@ -1,0 +1,11 @@
+{
+  "type": "blood_arsenal_reawakened:black_void_structure",
+  "variant": "black_spire",
+  "biomes": [
+    "blood_arsenal_reawakened:infernal_wastes",
+    "blood_arsenal_reawakened:vein_thicket"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

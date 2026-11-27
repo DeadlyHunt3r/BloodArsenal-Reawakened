@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:spring_feature",
+  "config": {
+    "state": {
+      "Name": "blood_arsenal_reawakened:abyssal_blood",
+      "Properties": {
+        "falling": "true"
+      }
+    },
+    "requires_block_below": true,
+    "rock_count": 4,
+    "hole_count": 1,
+    "valid_blocks": [
+      "blood_arsenal_reawakened:bloodstone",
+      "minecraft:blackstone",
+      "minecraft:basalt",
+      "minecraft:soul_soil"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "blood_arsenal_reawakened:main/anchor",
+  "display": {
+    "icon": { "item": "blood_arsenal_reawakened:breastplate_of_fury" },
+    "title": { "translate": "advancements.blood_arsenal_reawakened.transcendence.title" },
+    "description": { "translate": "advancements.blood_arsenal_reawakened.transcendence.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["blood_arsenal_reawakened:helm_of_bloodsight"] }] }
+    },
+    "chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["blood_arsenal_reawakened:breastplate_of_fury"] }] }
+    },
+    "leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["blood_arsenal_reawakened:hunters_greaves"] }] }
+    },
+    "boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["blood_arsenal_reawakened:boots_of_the_frostblood"] }] }
+    }
+  }
+}

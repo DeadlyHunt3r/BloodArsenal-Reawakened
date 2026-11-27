@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:huge_fungus",
+  "config": {
+    "valid_base_block": {
+      "Name": "minecraft:crimson_nylium"
+    },
+    "stem_state": {
+      "Name": "blood_arsenal_reawakened:vein_stem",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "hat_state": {
+      "Name": "blood_arsenal_reawakened:vein_wart_block"
+    },
+    "decor_state": {
+      "Name": "blood_arsenal_reawakened:pulsing_vein"
+    },
+    "replaceable_blocks": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "blood_arsenal_reawakened:vein_sprouts",
+        "minecraft:crimson_roots"
+      ]
+    },
+    "planted": false
+  }
+}

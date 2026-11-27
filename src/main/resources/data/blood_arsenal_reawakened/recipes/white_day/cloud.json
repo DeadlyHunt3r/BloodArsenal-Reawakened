@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FF",
+    "FF"
+  ],
+  "key": {
+    "F": {
+      "item": "blood_arsenal_reawakened:feathergrass"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:cloud",
+    "count": 2
+  }
+}

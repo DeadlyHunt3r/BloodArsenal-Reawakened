@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "blood_arsenal_reawakened:bloodstone"
+  },
+  "result": "blood_arsenal_reawakened:polished_bloodstone",
+  "count": 1
+}

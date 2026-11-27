@@ -1,0 +1,13 @@
+{
+  "type": "bloodmagic:altar",
+  "altarSyphon": 6000,
+  "consumptionRate": 10,
+  "drainRate": 10,
+  "input": {
+    "item": "blood_arsenal_reawakened:ichor_crystal"
+  },
+  "output": {
+    "item": "bloodmagic:weakbloodshard"
+  },
+  "upgradeLevel": 2
+}

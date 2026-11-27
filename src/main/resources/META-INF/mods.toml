@@ -1,13 +1,24 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="All Rights Reserved"
+license="CC-BY-4.0"
+issueTrackerURL="https://github.com/DeadlyHunt3r/BloodArsenal-Reawakened/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="DeadlyHunter"
-description='''Core for Blood Arsenal Reawakened'''
+displayURL="https://www.curseforge.com/minecraft/mc-mods/blood-arsenal-reawakened"
+description='''
+Blood Arsenal Reawakened is a continuation and modernisation of Arcaratus' original Blood Arsenal.
+
+It adds a long endgame to Blood Magic: rituals you have to fight through, two dangerous dimensions,
+rebuilt bosses, new sigils and weapons, and a final battle against yourself.
+
+Start with the Tome of Forbidden Vitality.
+
+Requires Blood Magic.
+'''
 
 [[dependencies.${mod_id}]]
     modId="forge"
@@ -21,4 +32,14 @@ description='''Core for Blood Arsenal Reawakened'''
     mandatory=true
     versionRange="[1.20.1,1.21)"
     ordering="NONE"
+    side="BOTH"
+
+# Hard requirement: every sigil, weapon and ritual talks to the Blood Magic soul network directly,
+# and the altar/array recipes are Blood Magic recipe types. Without it the mod loads and then dies
+# with a NoClassDefFoundError the first time a sigil ticks.
+[[dependencies.${mod_id}]]
+    modId="bloodmagic"
+    mandatory=true
+    versionRange="[3.3.0,)"
+    ordering="AFTER"
     side="BOTH"

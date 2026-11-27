@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": { "item": "blood_arsenal_reawakened:blood_guide_book" },
+    "title": { "translate": "advancements.blood_arsenal_reawakened.root.title" },
+    "description": { "translate": "advancements.blood_arsenal_reawakened.root.description" },
+    "background": "minecraft:textures/block/red_nether_bricks.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["blood_arsenal_reawakened:blood_guide_book"] }] }
+    },
+    "has_sigil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "tag": "blood_arsenal_reawakened:sigils" }] }
+    }
+  },
+  "requirements": [["has_book", "has_sigil"]]
+}

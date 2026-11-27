@@ -1,0 +1,28 @@
+{
+  "type": "blood_arsenal_reawakened:ground_ritual",
+  "ritual": "eclipse",
+  "catalyst": {
+    "item": "blood_arsenal_reawakened:eclipse_prism"
+  },
+  "offerings": [
+    {
+      "item": "blood_arsenal_reawakened:seraphite_shard",
+      "count": 4
+    },
+    {
+      "item": "blood_arsenal_reawakened:aurelite_crystal",
+      "count": 4
+    },
+    {
+      "item": "blood_arsenal_reawakened:ichor_crystal",
+      "count": 4
+    },
+    {
+      "item": "bloodmagic:etherealslate",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "blood_arsenal_reawakened:star_eye"
+  }
+}

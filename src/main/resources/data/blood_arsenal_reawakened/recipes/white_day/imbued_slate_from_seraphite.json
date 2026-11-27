@@ -1,0 +1,13 @@
+{
+  "type": "bloodmagic:altar",
+  "altarSyphon": 3500,
+  "consumptionRate": 10,
+  "drainRate": 10,
+  "input": {
+    "item": "blood_arsenal_reawakened:seraphite_shard"
+  },
+  "output": {
+    "item": "bloodmagic:infusedslate"
+  },
+  "upgradeLevel": 2
+}

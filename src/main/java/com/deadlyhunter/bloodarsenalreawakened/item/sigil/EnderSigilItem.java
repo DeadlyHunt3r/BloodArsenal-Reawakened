@@ -1,5 +1,12 @@
 package com.deadlyhunter.bloodarsenalreawakened.item.sigil;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.particles.ParticleTypes;
+import com.deadlyhunter.bloodarsenalreawakened.registry.ModEntities;
+import com.deadlyhunter.bloodarsenalreawakened.entity.EnderEchoEntity;
+import com.deadlyhunter.bloodarsenalreawakened.BARMain;
+import com.deadlyhunter.bloodarsenalreawakened.config.Config;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -20,16 +27,10 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import wayoftime.bloodmagic.core.data.SoulNetwork;
 import wayoftime.bloodmagic.core.data.SoulTicket;
-import wayoftime.bloodmagic.util.helper.NetworkHelper;
 
 public class EnderSigilItem extends SigilBaseItem.InstantUse {
-
-    private static final double MAX_RANGE = 64.0D;
     private static final double FORWARD_FALLBACK = 20.0D;
     private static final int COOLDOWN = 8;
-    
-    private static final int COST_TELEPORT = 250;
-    private static final int COST_ENDER_CHEST = 100;
 
     public EnderSigilItem(Item.Properties props) {
         super(props.stacksTo(1));
@@ -40,33 +41,35 @@ public class EnderSigilItem extends SigilBaseItem.InstantUse {
         ItemStack stack = player.getItemInHand(hand);
 
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-            SoulNetwork network = NetworkHelper.getSoulNetwork(serverPlayer);
+            SoulNetwork network = network(stack, serverPlayer);
 
             if (serverPlayer.isShiftKeyDown()) {
-                if (network.getCurrentEssence() < COST_ENDER_CHEST) {
-
-                    serverPlayer.displayClientMessage(Component.literal("Insufficient LP!").withStyle(ChatFormatting.RED), true);
+                if (network.getCurrentEssence() < Config.ENDER_CHEST.get()) {
+                    serverPlayer.displayClientMessage(Component.translatable(
+                            "message." + BARMain.MOD_ID + ".not_enough_lp", Config.ENDER_CHEST.get())
+                            .withStyle(ChatFormatting.RED), true);
                     return InteractionResultHolder.fail(stack);
                 }
-                
-                network.syphon(SoulTicket.item(stack, COST_ENDER_CHEST));
+
+                network.syphon(SoulTicket.item(stack, Config.ENDER_CHEST.get()));
                 openEnderChest(serverPlayer);
                 serverPlayer.getCooldowns().addCooldown(this, 6);
                 return InteractionResultHolder.sidedSuccess(stack, false);
             }
 
-            if (network.getCurrentEssence() < COST_TELEPORT) {
-
-                serverPlayer.displayClientMessage(Component.literal("Insufficient LP!").withStyle(ChatFormatting.RED), true);
+            if (network.getCurrentEssence() < Config.ENDER_TELEPORT.get()) {
+                serverPlayer.displayClientMessage(Component.translatable(
+                        "message." + BARMain.MOD_ID + ".not_enough_lp", Config.ENDER_TELEPORT.get())
+                        .withStyle(ChatFormatting.RED), true);
                 return InteractionResultHolder.fail(stack);
             }
 
-            network.syphon(SoulTicket.item(stack, COST_TELEPORT));
+            network.syphon(SoulTicket.item(stack, Config.ENDER_TELEPORT.get()));
             teleportWhereLooking((ServerLevel) level, serverPlayer);
             serverPlayer.getCooldowns().addCooldown(this, COOLDOWN);
             return InteractionResultHolder.sidedSuccess(stack, false);
         }
-        
+
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
@@ -77,17 +80,24 @@ public class EnderSigilItem extends SigilBaseItem.InstantUse {
     }
 
     private static void teleportWhereLooking(ServerLevel level, ServerPlayer sp) {
-        BlockHitResult hit = raycast(level, sp, MAX_RANGE);
+        Vec3 safe = destination(level, sp);
+        EnderEchoEntity.leave(sp, Config.ENDER_ECHO_SECONDS.get(), ModEntities.ENDER_ECHO.get());
+        level.sendParticles(ParticleTypes.REVERSE_PORTAL, sp.getX(), sp.getY() + 1.0D, sp.getZ(), 30, 0.3, 0.8, 0.3, 0.05);
+        doTeleport(sp, safe);
+        level.sendParticles(ParticleTypes.PORTAL, safe.x, safe.y + 1.0D, safe.z, 40, 0.3, 0.8, 0.3, 0.3);
+        level.playSound(null, safe.x, safe.y, safe.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+
+    public static Vec3 destination(Level level, Player player) {
+        BlockHitResult hit = raycast(level, player, Config.ENDER_RANGE.get());
         Vec3 target;
         if (hit != null) {
             var bp = hit.getBlockPos();
             target = new Vec3(bp.getX() + 0.5, bp.getY() + 1.01, bp.getZ() + 0.5);
         } else {
-            target = endVec(sp, FORWARD_FALLBACK);
+            target = endVec(player, FORWARD_FALLBACK);
         }
-
-        Vec3 safe = findSafeSpot(level, target, 6);
-        doTeleport(sp, safe);
+        return findSafeSpot(level, target, 6);
     }
 
     private static BlockHitResult raycast(Level level, Player player, double range) {
@@ -104,7 +114,7 @@ public class EnderSigilItem extends SigilBaseItem.InstantUse {
         return start.add(dir.scale(range));
     }
 
-    private static Vec3 findSafeSpot(ServerLevel level, Vec3 base, int upScan) {
+    private static Vec3 findSafeSpot(Level level, Vec3 base, int upScan) {
         double x = base.x;
         double z = base.z;
         int y = (int)Math.floor(base.y);
@@ -119,7 +129,7 @@ public class EnderSigilItem extends SigilBaseItem.InstantUse {
         return new Vec3(x, y, z);
     }
 
-    private static boolean isEmpty(ServerLevel level, double x, int y, double z) {
+    private static boolean isEmpty(Level level, double x, int y, double z) {
         var pos = net.minecraft.core.BlockPos.containing(x, y, z);
         BlockState st = level.getBlockState(pos);
         return st.isAir() || st.getCollisionShape(level, pos).isEmpty();

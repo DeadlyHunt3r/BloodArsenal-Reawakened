@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "blood_arsenal_reawakened:hallowed_marble"
+  },
+  "result": "blood_arsenal_reawakened:chiseled_hallowed_marble",
+  "count": 1
+}

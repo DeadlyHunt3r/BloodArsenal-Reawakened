@@ -1,0 +1,206 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "blood_arsenal_reawakened:item/star_eye/star_eye_00"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "angle": 0
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_00"
+    },
+    {
+      "predicate": {
+        "angle": 0.015625
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_01"
+    },
+    {
+      "predicate": {
+        "angle": 0.046875
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_02"
+    },
+    {
+      "predicate": {
+        "angle": 0.078125
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_03"
+    },
+    {
+      "predicate": {
+        "angle": 0.109375
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_04"
+    },
+    {
+      "predicate": {
+        "angle": 0.140625
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_05"
+    },
+    {
+      "predicate": {
+        "angle": 0.171875
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_06"
+    },
+    {
+      "predicate": {
+        "angle": 0.203125
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_07"
+    },
+    {
+      "predicate": {
+        "angle": 0.234375
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_08"
+    },
+    {
+      "predicate": {
+        "angle": 0.265625
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_09"
+    },
+    {
+      "predicate": {
+        "angle": 0.296875
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_10"
+    },
+    {
+      "predicate": {
+        "angle": 0.328125
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_11"
+    },
+    {
+      "predicate": {
+        "angle": 0.359375
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_12"
+    },
+    {
+      "predicate": {
+        "angle": 0.390625
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_13"
+    },
+    {
+      "predicate": {
+        "angle": 0.421875
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_14"
+    },
+    {
+      "predicate": {
+        "angle": 0.453125
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_15"
+    },
+    {
+      "predicate": {
+        "angle": 0.484375
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_16"
+    },
+    {
+      "predicate": {
+        "angle": 0.515625
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_17"
+    },
+    {
+      "predicate": {
+        "angle": 0.546875
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_18"
+    },
+    {
+      "predicate": {
+        "angle": 0.578125
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_19"
+    },
+    {
+      "predicate": {
+        "angle": 0.609375
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_20"
+    },
+    {
+      "predicate": {
+        "angle": 0.640625
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_21"
+    },
+    {
+      "predicate": {
+        "angle": 0.671875
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_22"
+    },
+    {
+      "predicate": {
+        "angle": 0.703125
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_23"
+    },
+    {
+      "predicate": {
+        "angle": 0.734375
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_24"
+    },
+    {
+      "predicate": {
+        "angle": 0.765625
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_25"
+    },
+    {
+      "predicate": {
+        "angle": 0.796875
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_26"
+    },
+    {
+      "predicate": {
+        "angle": 0.828125
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_27"
+    },
+    {
+      "predicate": {
+        "angle": 0.859375
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_28"
+    },
+    {
+      "predicate": {
+        "angle": 0.890625
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_29"
+    },
+    {
+      "predicate": {
+        "angle": 0.921875
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_30"
+    },
+    {
+      "predicate": {
+        "angle": 0.953125
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_31"
+    },
+    {
+      "predicate": {
+        "angle": 0.984375
+      },
+      "model": "blood_arsenal_reawakened:item/star_eye_00"
+    }
+  ]
+}

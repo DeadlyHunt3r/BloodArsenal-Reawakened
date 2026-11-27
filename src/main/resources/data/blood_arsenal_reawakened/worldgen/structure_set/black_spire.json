@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "blood_arsenal_reawakened:black_spire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 46,
+    "separation": 18,
+    "salt": 7711304
+  }
+}

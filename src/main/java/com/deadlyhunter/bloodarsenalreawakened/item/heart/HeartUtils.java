@@ -1,5 +1,6 @@
 package com.deadlyhunter.bloodarsenalreawakened.item.heart;
 
+import com.deadlyhunter.bloodarsenalreawakened.config.Config;
 import com.deadlyhunter.bloodarsenalreawakened.BARMain;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -13,7 +14,6 @@ import java.util.UUID;
 public final class HeartUtils {
     private HeartUtils() {}
 
-    // PersistentData keys
     private static final String NBT_ROOT = BARMain.MOD_ID;
     private static final String NBT_CRIMSON  = "heart_crimson_uses";
     private static final String NBT_SANGUINE = "heart_sanguine_uses";
@@ -23,13 +23,22 @@ public final class HeartUtils {
     private static final UUID UUID_SANGUINE = UUID.fromString("3b5b5b33-2a7c-4c55-9b7f-9e0c2b8c1002");
     private static final UUID UUID_ASCEND   = UUID.fromString("3b5b5b33-2a7c-4c55-9b7f-9e0c2b8c1003");
 
+    public static int maxUses(HeartItem.Type type) {
+        return switch (type) {
+            case CRIMSON -> Config.CRIMSON_MAX_USES.get();
+            case SANGUINE -> Config.SANGUINE_MAX_USES.get();
+            case ASCENSION -> Config.ASCENSION_MAX_USES.get();
+        };
+    }
+
     public static int getUses(Player p, HeartItem.Type type) {
         CompoundTag root = p.getPersistentData().getCompound(NBT_ROOT);
-        return switch (type) {
+        int uses = switch (type) {
             case CRIMSON -> root.getInt(NBT_CRIMSON);
             case SANGUINE -> root.getInt(NBT_SANGUINE);
             case ASCENSION -> root.getInt(NBT_ASCEND);
         };
+        return Math.min(uses, maxUses(type));
     }
 
     public static void setUses(Player p, HeartItem.Type type, int value) {
@@ -42,7 +51,6 @@ public final class HeartUtils {
         p.getPersistentData().put(NBT_ROOT, root);
     }
 
-    /** wendet alle drei Herz-Boni als Attribute +2.0 pro Use an */
     public static void applyAllHeartBonuses(Player p) {
         AttributeInstance maxHealth = p.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth == null) return;
@@ -51,12 +59,10 @@ public final class HeartUtils {
         removeModifier(maxHealth, UUID_SANGUINE);
         removeModifier(maxHealth, UUID_ASCEND);
 
-        // Neu hinzufügen
-        addOrUpdate(maxHealth, UUID_CRIMSON,  getUses(p, HeartItem.Type.CRIMSON)  * 2.0D, "bar_crimson_hearts");
-        addOrUpdate(maxHealth, UUID_SANGUINE, getUses(p, HeartItem.Type.SANGUINE) * 2.0D, "bar_sanguine_hearts");
-        addOrUpdate(maxHealth, UUID_ASCEND,   getUses(p, HeartItem.Type.ASCENSION)* 2.0D, "bar_ascension_hearts");
+        addOrUpdate(maxHealth, UUID_CRIMSON,  getUses(p, HeartItem.Type.CRIMSON)  * Config.HEART_HEALTH_PER.get(), "bar_crimson_hearts");
+        addOrUpdate(maxHealth, UUID_SANGUINE, getUses(p, HeartItem.Type.SANGUINE) * Config.HEART_HEALTH_PER.get(), "bar_sanguine_hearts");
+        addOrUpdate(maxHealth, UUID_ASCEND,   getUses(p, HeartItem.Type.ASCENSION)* Config.HEART_HEALTH_PER.get(), "bar_ascension_hearts");
 
-        // Falls aktuelle HP über neuem Max liegen → clamp
         if (p.getHealth() > p.getMaxHealth()) {
             p.setHealth(p.getMaxHealth());
         }

@@ -1,0 +1,12 @@
+{
+  "type": "blood_arsenal_reawakened:white_day_structure",
+  "variant": "reliquary",
+  "biomes": [
+    "blood_arsenal_reawakened:celestial_expanse",
+    "blood_arsenal_reawakened:feather_fields",
+    "blood_arsenal_reawakened:crystal_groves"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

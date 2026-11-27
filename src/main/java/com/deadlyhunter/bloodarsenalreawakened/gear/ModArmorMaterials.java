@@ -12,13 +12,14 @@ import java.util.function.Supplier;
 public enum ModArmorMaterials implements ArmorMaterial {
     BLOOD_TRANSCENDENCE(
             "blood_transcendence",
-            37,                         // Haltbarkeit-Basis (irrelevant)
-            new int[]{3, 8, 6, 3},      // [boots, leggings, chest, helmet]
-            18,                         // Enchantability
+            37,
+
+            new int[]{3, 6, 8, 3},
+            18,
             SoundEvents.ARMOR_EQUIP_NETHERITE,
-            2.0F,                       // Toughness
-            0.05F,                      // Knockback-Resist
-            () -> Ingredient.EMPTY 
+            2.0F,
+            0.05F,
+            () -> Ingredient.EMPTY
     );
 
     private final String name;

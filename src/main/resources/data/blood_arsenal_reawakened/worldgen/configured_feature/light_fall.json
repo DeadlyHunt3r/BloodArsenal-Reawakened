@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:spring_feature",
+  "config": {
+    "state": {
+      "Name": "blood_arsenal_reawakened:liquid_light",
+      "Properties": {
+        "falling": "true"
+      }
+    },
+    "requires_block_below": false,
+    "rock_count": 4,
+    "hole_count": 1,
+    "valid_blocks": [
+      "blood_arsenal_reawakened:hallowed_marble",
+      "blood_arsenal_reawakened:cloud"
+    ]
+  }
+}

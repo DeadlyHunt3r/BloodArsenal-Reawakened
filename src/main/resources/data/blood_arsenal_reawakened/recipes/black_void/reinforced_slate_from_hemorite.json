@@ -1,0 +1,13 @@
+{
+  "type": "bloodmagic:altar",
+  "altarSyphon": 1500,
+  "consumptionRate": 5,
+  "drainRate": 5,
+  "input": {
+    "item": "blood_arsenal_reawakened:hemorite_shard"
+  },
+  "output": {
+    "item": "bloodmagic:reinforcedslate"
+  },
+  "upgradeLevel": 1
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G#"
+  ],
+  "key": {
+    "#": {
+      "item": "blood_arsenal_reawakened:hallowed_marble"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:gilded_hallowed_marble",
+    "count": 1
+  }
+}

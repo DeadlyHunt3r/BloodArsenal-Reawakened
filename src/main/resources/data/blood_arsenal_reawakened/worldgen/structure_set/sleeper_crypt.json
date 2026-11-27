@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "blood_arsenal_reawakened:sleeper_crypt",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 12,
+    "salt": 52791843,
+    "exclusion_zone": {
+      "other_set": "minecraft:ancient_cities",
+      "chunk_count": 6
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "blood_arsenal_reawakened:white_day_structure",
+  "variant": "angel_graveyard",
+  "biomes": [
+    "blood_arsenal_reawakened:feather_fields"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

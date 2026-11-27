@@ -1,0 +1,17 @@
+{
+  "parent": "blood_arsenal_reawakened:main/root",
+  "display": {
+    "icon": { "item": "blood_arsenal_reawakened:ender_sigil" },
+    "title": { "translate": "advancements.blood_arsenal_reawakened.first_sigil.title" },
+    "description": { "translate": "advancements.blood_arsenal_reawakened.first_sigil.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "sigil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "tag": "blood_arsenal_reawakened:sigils" }] }
+    }
+  }
+}

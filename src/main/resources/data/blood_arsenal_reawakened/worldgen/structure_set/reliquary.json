@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "blood_arsenal_reawakened:reliquary",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 14,
+    "salt": 8811306
+  }
+}

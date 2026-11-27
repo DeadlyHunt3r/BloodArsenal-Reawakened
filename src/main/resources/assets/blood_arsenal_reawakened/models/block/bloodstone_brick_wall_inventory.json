@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "blood_arsenal_reawakened:block/bloodstone_bricks"
+  }
+}

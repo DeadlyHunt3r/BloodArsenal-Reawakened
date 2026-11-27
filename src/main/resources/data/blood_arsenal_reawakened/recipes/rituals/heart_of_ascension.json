@@ -1,0 +1,18 @@
+{
+  "type": "blood_arsenal_reawakened:ground_ritual",
+  "ritual": "ascension_heart",
+  "catalyst": {
+    "item": "blood_arsenal_reawakened:bleeding_dragon"
+  },
+  "offerings": [
+    {
+      "item": "blood_arsenal_reawakened:essence_of_torment"
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple"
+    }
+  ],
+  "result": {
+    "item": "blood_arsenal_reawakened:heart_of_ascension"
+  }
+}

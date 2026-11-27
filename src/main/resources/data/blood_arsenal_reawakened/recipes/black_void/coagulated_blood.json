@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "blood_arsenal_reawakened:blood_clot"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:coagulated_blood",
+    "count": 1
+  }
+}

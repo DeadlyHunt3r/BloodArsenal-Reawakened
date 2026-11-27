@@ -1,0 +1,19 @@
+{
+  "type": "blood_arsenal_reawakened:ground_ritual",
+  "ritual": "crimson_heart",
+  "catalyst": {
+    "item": "minecraft:nether_star"
+  },
+  "offerings": [
+    {
+      "item": "minecraft:redstone_block",
+      "count": 4
+    },
+    {
+      "item": "blood_arsenal_reawakened:reagent_bloodlust"
+    }
+  ],
+  "result": {
+    "item": "blood_arsenal_reawakened:crimson_heart"
+  }
+}

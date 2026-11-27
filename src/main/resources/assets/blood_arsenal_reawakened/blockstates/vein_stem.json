@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "blood_arsenal_reawakened:block/vein_stem_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "blood_arsenal_reawakened:block/vein_stem"
+    },
+    "axis=z": {
+      "model": "blood_arsenal_reawakened:block/vein_stem_horizontal",
+      "x": 90
+    }
+  }
+}

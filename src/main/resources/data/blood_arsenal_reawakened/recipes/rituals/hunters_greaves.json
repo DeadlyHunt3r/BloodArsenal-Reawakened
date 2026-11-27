@@ -1,0 +1,26 @@
+{
+  "type": "blood_arsenal_reawakened:ground_ritual",
+  "ritual": "soul_anchor_forge",
+  "offerings": [
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "blood_arsenal_reawakened:heart_of_ascension",
+      "count": 2
+    },
+    {
+      "item": "blood_arsenal_reawakened:essence_of_decay",
+      "count": 4
+    },
+    {
+      "item": "blood_arsenal_reawakened:bleeding_dragon"
+    },
+    {
+      "item": "minecraft:netherite_leggings"
+    }
+  ],
+  "result": {
+    "item": "blood_arsenal_reawakened:hunters_greaves"
+  }
+}

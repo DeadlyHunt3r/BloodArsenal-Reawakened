@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "blood_arsenal_reawakened:block/gilded_hallowed_marble"
+  }
+}

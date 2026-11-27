@@ -1,0 +1,17 @@
+{
+  "parent": "blood_arsenal_reawakened:main/root",
+  "display": {
+    "icon": { "item": "blood_arsenal_reawakened:dormant_abyssal_core" },
+    "title": { "translate": "advancements.blood_arsenal_reawakened.black_void.title" },
+    "description": { "translate": "advancements.blood_arsenal_reawakened.black_void.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": { "to": "blood_arsenal_reawakened:black_void" }
+    }
+  }
+}

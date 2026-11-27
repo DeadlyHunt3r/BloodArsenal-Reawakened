@@ -1,14 +1,13 @@
 {
   "type": "bloodmagic:altar",
+  "altarSyphon": 1000,
+  "consumptionRate": 5,
+  "drainRate": 1,
   "input": {
     "item": "minecraft:book"
   },
   "output": {
-    "item": "patchouli:guide_book",
-    "nbt": "{'patchouli:book': 'blood_arsenal_reawakened:blood_guide'}"
+    "item": "blood_arsenal_reawakened:blood_guide_book"
   },
-  "altarTier": 1,
-  "lpRequested": 1000,
-  "consumptionRate": 5,
-  "drainRate": 1
+  "upgradeLevel": 0
 }

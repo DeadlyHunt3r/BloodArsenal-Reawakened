@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "blood_arsenal_reawakened:hemorite_shard"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:hemorite_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "blood_arsenal_reawakened:black_void_structure",
+  "variant": "ossuary_pit",
+  "biomes": [
+    "blood_arsenal_reawakened:bone_fields"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

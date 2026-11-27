@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "blood_arsenal_reawakened:polished_bloodstone"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:bloodstone_bricks",
+    "count": 4
+  }
+}

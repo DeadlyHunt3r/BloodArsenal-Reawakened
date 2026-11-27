@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "blood_arsenal_reawakened:block/hallowed_turf_top",
+    "side": "blood_arsenal_reawakened:block/hallowed_turf_side",
+    "bottom": "blood_arsenal_reawakened:block/hallowed_marble"
+  }
+}

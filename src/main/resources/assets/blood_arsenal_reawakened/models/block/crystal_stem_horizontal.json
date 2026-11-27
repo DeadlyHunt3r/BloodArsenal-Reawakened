@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "blood_arsenal_reawakened:block/crystal_stem_top",
+    "side": "blood_arsenal_reawakened:block/crystal_stem"
+  }
+}

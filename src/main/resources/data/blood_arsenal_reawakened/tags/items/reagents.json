@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "blood_arsenal_reawakened:reagent_flight",
+    "blood_arsenal_reawakened:reagent_ender",
+    "blood_arsenal_reawakened:reagent_lightning",
+    "blood_arsenal_reawakened:reagent_divinity",
+    "blood_arsenal_reawakened:reagent_divinity_unawakened",
+    "blood_arsenal_reawakened:reagent_bloodlust",
+    "blood_arsenal_reawakened:reagent_decay"
+  ]
+}

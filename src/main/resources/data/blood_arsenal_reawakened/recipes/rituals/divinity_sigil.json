@@ -1,0 +1,24 @@
+{
+  "type": "blood_arsenal_reawakened:ground_ritual",
+  "ritual": "apotheosis",
+  "catalyst": {
+    "item": "blood_arsenal_reawakened:reagent_divinity"
+  },
+  "offerings": [
+    {
+      "item": "blood_arsenal_reawakened:crimson_heart"
+    },
+    {
+      "item": "blood_arsenal_reawakened:sanguine_heart"
+    },
+    {
+      "item": "blood_arsenal_reawakened:heart_of_ascension"
+    },
+    {
+      "item": "blood_arsenal_reawakened:totem_of_blood_shielding"
+    }
+  ],
+  "result": {
+    "item": "blood_arsenal_reawakened:divinity_sigil"
+  }
+}

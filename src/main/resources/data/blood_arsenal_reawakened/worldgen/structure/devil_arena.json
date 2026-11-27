@@ -1,0 +1,10 @@
+{
+  "type": "blood_arsenal_reawakened:black_void_structure",
+  "variant": "blood_altar_arena",
+  "biomes": [
+    "blood_arsenal_reawakened:blood_sea"
+  ],
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

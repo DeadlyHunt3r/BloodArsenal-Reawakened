@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "blood_arsenal_reawakened:angel_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 96,
+    "separation": 40,
+    "salt": 1781106,
+    "spread_type": "linear"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "blood_arsenal_reawakened:block/bloodstone_brick_slab"
+    },
+    "type=double": {
+      "model": "blood_arsenal_reawakened:block/bloodstone_bricks"
+    },
+    "type=top": {
+      "model": "blood_arsenal_reawakened:block/bloodstone_brick_slab_top"
+    }
+  }
+}

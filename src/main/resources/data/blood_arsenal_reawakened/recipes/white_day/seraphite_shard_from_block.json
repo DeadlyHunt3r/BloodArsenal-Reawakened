@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "blood_arsenal_reawakened:seraphite_block"
+    }
+  ],
+  "result": {
+    "item": "blood_arsenal_reawakened:seraphite_shard",
+    "count": 9
+  }
+}

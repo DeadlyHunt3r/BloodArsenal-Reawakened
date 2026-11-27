@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "awakened=false,hits=0": {
+      "model": "blood_arsenal_reawakened:block/blood_obelisk"
+    },
+    "awakened=false,hits=1": {
+      "model": "blood_arsenal_reawakened:block/blood_obelisk"
+    },
+    "awakened=false,hits=2": {
+      "model": "blood_arsenal_reawakened:block/blood_obelisk"
+    },
+    "awakened=false,hits=3": {
+      "model": "blood_arsenal_reawakened:block/blood_obelisk"
+    },
+    "awakened=true,hits=0": {
+      "model": "blood_arsenal_reawakened:block/blood_obelisk_awakened"
+    },
+    "awakened=true,hits=1": {
+      "model": "blood_arsenal_reawakened:block/blood_obelisk_cracked_1"
+    },
+    "awakened=true,hits=2": {
+      "model": "blood_arsenal_reawakened:block/blood_obelisk_cracked_2"
+    },
+    "awakened=true,hits=3": {
+      "model": "blood_arsenal_reawakened:block/blood_obelisk_cracked_3"
+    }
+  }
+}

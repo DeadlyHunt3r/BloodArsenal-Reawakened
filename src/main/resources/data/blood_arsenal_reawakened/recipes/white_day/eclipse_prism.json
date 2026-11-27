@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "IHI",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "blood_arsenal_reawakened:seraphite_shard"
+    },
+    "A": {
+      "item": "blood_arsenal_reawakened:aurelite_crystal"
+    },
+    "I": {
+      "item": "blood_arsenal_reawakened:ichor_crystal"
+    },
+    "H": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:eclipse_prism"
+  }
+}

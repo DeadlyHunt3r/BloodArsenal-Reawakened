@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "blood_arsenal_reawakened:block/bloodstone_bricks"
+  }
+}

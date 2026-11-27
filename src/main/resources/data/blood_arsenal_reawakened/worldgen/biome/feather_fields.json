@@ -1,0 +1,78 @@
+{
+  "temperature": 0.7,
+  "downfall": 0,
+  "has_precipitation": false,
+  "effects": {
+    "fog_color": 16774394,
+    "sky_color": 13166847,
+    "water_color": 16771496,
+    "water_fog_color": 16773824,
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.02
+    },
+    "additions_sound": {
+      "sound": "minecraft:block.amethyst_block.chime",
+      "tick_chance": 0.004
+    },
+    "music": {
+      "sound": "minecraft:music.overworld.cherry_grove",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": false
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "blood_arsenal_reawakened:cherub",
+        "weight": 60,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "blood_arsenal_reawakened:gilded_statue",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "blood_arsenal_reawakened:seraph_sentinel",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "ambient": [
+      {
+        "type": "blood_arsenal_reawakened:skyray",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "blood_arsenal_reawakened:seraphite_ore",
+      "blood_arsenal_reawakened:aurelite_ore"
+    ],
+    [],
+    [
+      "blood_arsenal_reawakened:light_fall"
+    ],
+    [
+      "blood_arsenal_reawakened:feathergrass_patch"
+    ]
+  ]
+}

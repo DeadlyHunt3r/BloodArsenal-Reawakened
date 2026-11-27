@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=south": {"model": "blood_arsenal_reawakened:block/light_prism"},
+    "facing=west": {"model": "blood_arsenal_reawakened:block/light_prism", "y": 90},
+    "facing=north": {"model": "blood_arsenal_reawakened:block/light_prism", "y": 180},
+    "facing=east": {"model": "blood_arsenal_reawakened:block/light_prism", "y": 270}
+  }
+}

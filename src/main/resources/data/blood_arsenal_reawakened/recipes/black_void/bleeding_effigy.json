@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IHI",
+    "HVH",
+    "IHI"
+  ],
+  "key": {
+    "I": {
+      "item": "blood_arsenal_reawakened:ichor_crystal"
+    },
+    "H": {
+      "item": "blood_arsenal_reawakened:hemorite_shard"
+    },
+    "V": {
+      "item": "blood_arsenal_reawakened:pulsing_vein"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:bleeding_effigy",
+    "count": 1
+  }
+}

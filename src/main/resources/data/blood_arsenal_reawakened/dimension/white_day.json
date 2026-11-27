@@ -1,0 +1,13 @@
+{
+  "type": "blood_arsenal_reawakened:white_day",
+  "generator": {
+    "type": "blood_arsenal_reawakened:celestial",
+    "biome_source": {
+      "type": "blood_arsenal_reawakened:white_day",
+      "light_sea": "blood_arsenal_reawakened:light_sea",
+      "hallowed_highlands": "blood_arsenal_reawakened:celestial_expanse",
+      "feather_fields": "blood_arsenal_reawakened:feather_fields",
+      "crystal_groves": "blood_arsenal_reawakened:crystal_groves"
+    }
+  }
+}

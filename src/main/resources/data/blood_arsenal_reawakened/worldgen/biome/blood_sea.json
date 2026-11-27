@@ -1,0 +1,76 @@
+{
+  "temperature": 2,
+  "downfall": 0,
+  "has_precipitation": false,
+  "effects": {
+    "fog_color": 3802120,
+    "sky_color": 0,
+    "water_color": 5900816,
+    "water_fog_color": 3802376,
+    "particle": {
+      "options": {
+        "type": "minecraft:dust",
+        "color": [
+          0.55,
+          0.02,
+          0.03
+        ],
+        "scale": 1
+      },
+      "probability": 0.004
+    },
+    "ambient_sound": "minecraft:ambient.nether_wastes.loop",
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2
+    },
+    "additions_sound": {
+      "sound": "minecraft:ambient.nether_wastes.additions",
+      "tick_chance": 0.0111
+    },
+    "music": {
+      "sound": "minecraft:music.nether.nether_wastes",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": false
+    }
+  },
+  "spawners": {
+    "monster": [
+      {
+        "type": "blood_arsenal_reawakened:blood_clot",
+        "weight": 100,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "blood_arsenal_reawakened:sanguine_wisp",
+        "weight": 25,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "blood_arsenal_reawakened:blood_monolith"
+    ],
+    [],
+    [],
+    [],
+    [
+      "blood_arsenal_reawakened:hemorite_ore",
+      "blood_arsenal_reawakened:ichorite_ore",
+      "blood_arsenal_reawakened:pulsing_vein_ore"
+    ],
+    [],
+    [],
+    []
+  ]
+}

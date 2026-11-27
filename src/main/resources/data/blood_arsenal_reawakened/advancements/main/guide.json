@@ -1,0 +1,17 @@
+{
+  "parent": "blood_arsenal_reawakened:main/root",
+  "display": {
+    "icon": { "item": "blood_arsenal_reawakened:blood_guide_book" },
+    "title": { "translate": "advancements.blood_arsenal_reawakened.guide.title" },
+    "description": { "translate": "advancements.blood_arsenal_reawakened.guide.description" },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["blood_arsenal_reawakened:blood_guide_book"] }] }
+    }
+  }
+}

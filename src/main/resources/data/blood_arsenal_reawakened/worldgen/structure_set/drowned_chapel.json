@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "blood_arsenal_reawakened:drowned_chapel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 11,
+    "salt": 7711302
+  }
+}

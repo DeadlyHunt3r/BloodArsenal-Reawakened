@@ -1,0 +1,7 @@
+{
+  "type": "blood_arsenal_reawakened:sleeper_crypt",
+  "biomes": "#blood_arsenal_reawakened:has_structure/sleeper_crypt",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

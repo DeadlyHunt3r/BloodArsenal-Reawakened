@@ -1,0 +1,18 @@
+{
+  "parent": "blood_arsenal_reawakened:main/white_day",
+  "display": {
+    "icon": { "item": "blood_arsenal_reawakened:essence_of_purity" },
+    "title": { "translate": "advancements.blood_arsenal_reawakened.fallen_angel.title" },
+    "description": { "translate": "advancements.blood_arsenal_reawakened.fallen_angel.description" },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "rewards": { "experience": 500 },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": { "entity": { "type": "blood_arsenal_reawakened:fallen_angel" } }
+    }
+  }
+}

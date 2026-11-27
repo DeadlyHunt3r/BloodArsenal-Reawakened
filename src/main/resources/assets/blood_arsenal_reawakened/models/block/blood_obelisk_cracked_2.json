@@ -1,0 +1,81 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "blood_arsenal_reawakened:block/blood_obelisk_awakened",
+    "all": "blood_arsenal_reawakened:block/blood_obelisk_awakened",
+    "crack": "minecraft:block/destroy_stage_5"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#all",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#all",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#all",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#all",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#all",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#all",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.02,
+        -0.02,
+        -0.02
+      ],
+      "to": [
+        16.02,
+        16.02,
+        16.02
+      ],
+      "faces": {
+        "down": {
+          "texture": "#crack"
+        },
+        "up": {
+          "texture": "#crack"
+        },
+        "north": {
+          "texture": "#crack"
+        },
+        "south": {
+          "texture": "#crack"
+        },
+        "west": {
+          "texture": "#crack"
+        },
+        "east": {
+          "texture": "#crack"
+        }
+      }
+    }
+  ]
+}

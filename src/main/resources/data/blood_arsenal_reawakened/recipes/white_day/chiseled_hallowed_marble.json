@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "blood_arsenal_reawakened:hallowed_marble_brick_slab"
+    }
+  },
+  "result": {
+    "item": "blood_arsenal_reawakened:chiseled_hallowed_marble",
+    "count": 1
+  }
+}

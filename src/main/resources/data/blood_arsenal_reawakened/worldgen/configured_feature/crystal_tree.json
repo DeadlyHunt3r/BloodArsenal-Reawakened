@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:huge_fungus",
+  "config": {
+    "valid_base_block": {
+      "Name": "blood_arsenal_reawakened:hallowed_turf"
+    },
+    "stem_state": {
+      "Name": "blood_arsenal_reawakened:crystal_stem",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "hat_state": {
+      "Name": "blood_arsenal_reawakened:radiant_crystal"
+    },
+    "decor_state": {
+      "Name": "minecraft:end_rod",
+      "Properties": {
+        "facing": "down"
+      }
+    },
+    "replaceable_blocks": {
+      "type": "minecraft:matching_blocks",
+      "blocks": [
+        "blood_arsenal_reawakened:feathergrass",
+        "minecraft:lily_of_the_valley",
+        "minecraft:oxeye_daisy"
+      ]
+    },
+    "planted": false
+  }
+}

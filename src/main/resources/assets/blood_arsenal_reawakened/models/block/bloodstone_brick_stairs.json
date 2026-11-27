@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "blood_arsenal_reawakened:block/bloodstone_bricks",
+    "top": "blood_arsenal_reawakened:block/bloodstone_bricks",
+    "side": "blood_arsenal_reawakened:block/bloodstone_bricks"
+  }
+}

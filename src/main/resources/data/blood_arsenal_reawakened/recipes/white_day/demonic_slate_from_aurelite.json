@@ -1,0 +1,13 @@
+{
+  "type": "bloodmagic:altar",
+  "altarSyphon": 12000,
+  "consumptionRate": 20,
+  "drainRate": 20,
+  "input": {
+    "item": "blood_arsenal_reawakened:aurelite_crystal"
+  },
+  "output": {
+    "item": "bloodmagic:demonslate"
+  },
+  "upgradeLevel": 3
+}

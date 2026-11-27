@@ -1,0 +1,13 @@
+{
+  "type": "blood_arsenal_reawakened:black_void",
+  "generator": {
+    "type": "blood_arsenal_reawakened:infernal",
+    "biome_source": {
+      "type": "blood_arsenal_reawakened:black_void",
+      "blood_sea": "blood_arsenal_reawakened:blood_sea",
+      "ashen_wastes": "blood_arsenal_reawakened:infernal_wastes",
+      "bone_fields": "blood_arsenal_reawakened:bone_fields",
+      "vein_thicket": "blood_arsenal_reawakened:vein_thicket"
+    }
+  }
+}

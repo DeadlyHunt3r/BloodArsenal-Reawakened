@@ -1,131 +1,192 @@
 package com.deadlyhunter.bloodarsenalreawakened.item.sigil;
 
+import com.deadlyhunter.bloodarsenalreawakened.BARMain;
+import com.deadlyhunter.bloodarsenalreawakened.config.Config;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import wayoftime.bloodmagic.core.data.SoulNetwork;
-import wayoftime.bloodmagic.util.helper.NetworkHelper;
 import wayoftime.bloodmagic.core.data.SoulTicket;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class LightningSigilItem extends SigilBaseItem.InstantUse {
-    public static final String TAG_LEVEL = "LightningLevel";
-    private static final int MAX_LEVEL = 5;
-    private static final int MIN_LEVEL = 1;
-    private static final double RANGE = 64.0D;
-    
-    // Basis-Kosten pro Blitz
-    private static final int BASE_LP_COST = 500;
+    private static final double RANGE = 48.0D;
+    private static final int TICKS_PER_LEVEL = 15;
+    private static final int USE_DURATION = 72000;
 
     public LightningSigilItem(Item.Properties props) {
         super(props.stacksTo(1));
     }
 
-    public static int getLevel(ItemStack stack) {
-        if (!stack.hasTag()) return MIN_LEVEL;
-        int lvl = stack.getOrCreateTag().getInt(TAG_LEVEL);
-        return Math.max(MIN_LEVEL, Math.min(MAX_LEVEL, lvl == 0 ? 1 : lvl));
-    }
-
-    public static void setLevel(ItemStack stack, int level) {
-        int clamped = Math.max(MIN_LEVEL, Math.min(MAX_LEVEL, level));
-        stack.getOrCreateTag().putInt(TAG_LEVEL, clamped);
+    private static int maxLevel() {
+        return Config.LIGHTNING_MAX_LEVEL.get();
     }
 
     public int getLpCost(int level) {
-        return BASE_LP_COST * (level * level);
+        return Config.LIGHTNING_BASE.get() * (level * level);
+    }
+
+    private static int levelFor(int ticks) {
+        return Math.max(1, Math.min(maxLevel(), 1 + ticks / TICKS_PER_LEVEL));
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(player.getItemInHand(hand));
+    }
 
-        if (player.isShiftKeyDown()) {
-            int next = getLevel(stack) + 1;
-            if (next > MAX_LEVEL) next = MIN_LEVEL;
-            setLevel(stack, next);
-            
-            if (!level.isClientSide) {
-                player.displayClientMessage(Component.literal("Lightning Sigil Level: " + next)
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return USE_DURATION;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.BOW;
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity living, ItemStack stack, int remaining) {
+        if (!(level instanceof ServerLevel server)) return;
+        int ticks = USE_DURATION - remaining;
+        int charge = levelFor(ticks);
+        if (ticks % 2 == 0) {
+            server.sendParticles(ParticleTypes.ELECTRIC_SPARK, living.getX(), living.getY() + 1.0D, living.getZ(),
+                    2 + charge * 2, 0.4, 0.6, 0.4, 0.05 + charge * 0.03);
+        }
+        if (ticks > 0 && ticks % TICKS_PER_LEVEL == 0 && charge <= maxLevel() && ticks / TICKS_PER_LEVEL < maxLevel()) {
+            level.playSound(null, living.getX(), living.getY(), living.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                    SoundSource.PLAYERS, 1.2F, 0.8F + charge * 0.15F);
+            if (living instanceof ServerPlayer sp) {
+                sp.displayClientMessage(Component.translatable("message." + BARMain.MOD_ID + ".lightning_level", charge)
                         .withStyle(ChatFormatting.AQUA), true);
             }
-            player.getCooldowns().addCooldown(this, 6);
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
+    }
 
-        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-            int currentLevel = getLevel(stack);
-            int totalCost = getLpCost(currentLevel);
-            SoulNetwork network = NetworkHelper.getSoulNetwork(serverPlayer);
-
-            if (network.getCurrentEssence() < totalCost) {
-                player.displayClientMessage(Component.literal("Insufficient LP! Need " + totalCost + " LP")
-                        .withStyle(ChatFormatting.RED), true);
-                return InteractionResultHolder.fail(stack);
-            }
-
-            network.syphon(SoulTicket.item(stack, totalCost));
-
-            BlockHitResult hit = raycast(level, player, RANGE);
-            Vec3 pos = hit != null ? hit.getLocation() : endVec(player, RANGE);
-
-            for (int i = 0; i < currentLevel; i++) {
-                double ox = (currentLevel == 1) ? 0 : (level.random.nextDouble() - 0.5) * 2.0;
-                double oz = (currentLevel == 1) ? 0 : (level.random.nextDouble() - 0.5) * 2.0;
-                spawnLightning((ServerLevel) level, pos.x + ox, pos.y, pos.z + oz, serverPlayer);
-            }
-
-            player.getCooldowns().addCooldown(this, 10 + currentLevel * 5);
+    @Override
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity living, int remaining) {
+        if (!(level instanceof ServerLevel server) || !(living instanceof ServerPlayer player)) return;
+        int charge = levelFor(USE_DURATION - remaining);
+        LivingEntity first = lookTarget(player);
+        if (first == null) {
+            fizzle(server, player);
+            player.getCooldowns().addCooldown(this, 10);
+            return;
         }
+        int cost = getLpCost(charge);
+        SoulNetwork network = network(stack, player);
+        if (network.getCurrentEssence() < cost) {
+            player.displayClientMessage(Component.translatable("message." + BARMain.MOD_ID + ".not_enough_lp", cost)
+                    .withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        network.syphon(SoulTicket.item(stack, cost));
+        chain(server, player, first, charge);
+        player.getCooldowns().addCooldown(this, 10 + charge * 5);
+    }
 
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    private static void fizzle(ServerLevel level, ServerPlayer player) {
+        Vec3 at = player.getEyePosition().add(player.getLookAngle().scale(1.5D));
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 12, 0.2, 0.2, 0.2, 0.1);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.5F, 1.8F);
+    }
+
+    private static void chain(ServerLevel level, ServerPlayer player, LivingEntity first, int jumps) {
+        float damage = Config.LIGHTNING_CHAIN_DAMAGE.get().floatValue();
+        double range = Config.LIGHTNING_CHAIN_RANGE.get();
+        List<LivingEntity> hit = new ArrayList<>();
+        LivingEntity current = first;
+        Vec3 from = player.getEyePosition();
+        for (int i = 0; i <= jumps && current != null; i++) {
+            Vec3 to = current.position().add(0.0D, current.getBbHeight() * 0.5D, 0.0D);
+            arc(level, from, to);
+            if (i == 0) strikeVisual(level, current.position());
+            current.invulnerableTime = 0;
+            current.hurt(player.damageSources().playerAttack(player), damage + (i == 0 ? jumps : 0));
+            current.setSecondsOnFire(2);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, to.x, to.y, to.z, 15, 0.3, 0.4, 0.3, 0.2);
+            level.playSound(null, to.x, to.y, to.z, SoundEvents.TRIDENT_THUNDER, SoundSource.PLAYERS, 0.6F, 1.4F + i * 0.1F);
+            hit.add(current);
+            from = to;
+            final LivingEntity origin = current;
+            current = level.getEntitiesOfClass(LivingEntity.class, origin.getBoundingBox().inflate(range),
+                            e -> e.isAlive() && !hit.contains(e) && isFoe(player, e) && origin.hasLineOfSight(e))
+                    .stream().min((a, b) -> Double.compare(a.distanceToSqr(origin), b.distanceToSqr(origin))).orElse(null);
+        }
+    }
+
+    private static boolean isFoe(Player player, LivingEntity entity) {
+        if (entity instanceof Player || entity instanceof ArmorStand) return false;
+        if (entity instanceof TamableAnimal pet && pet.isOwnedBy(player)) return false;
+        if (entity instanceof Enemy || entity.getType().getCategory() == MobCategory.MONSTER) return true;
+        return entity instanceof Mob mob && mob.getTarget() == player;
+    }
+
+    private static void arc(ServerLevel level, Vec3 from, Vec3 to) {
+        Vec3 dir = to.subtract(from);
+        int steps = (int) Math.max(4, dir.length() * 3);
+        for (int i = 0; i <= steps; i++) {
+            Vec3 p = from.add(dir.scale(i / (double) steps)).add((level.random.nextDouble() - 0.5D) * 0.3D,
+                    (level.random.nextDouble() - 0.5D) * 0.3D, (level.random.nextDouble() - 0.5D) * 0.3D);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y, p.z, 1, 0, 0, 0, 0);
+        }
+    }
+
+    private static void strikeVisual(ServerLevel level, Vec3 at) {
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+        if (bolt == null) return;
+        bolt.moveTo(at.x, at.y, at.z);
+        bolt.setVisualOnly(true);
+        level.addFreshEntity(bolt);
+    }
+
+    @Nullable
+    private static LivingEntity lookTarget(Player player) {
+        Vec3 start = player.getEyePosition();
+        Vec3 end = player.level().clip(new ClipContext(start, start.add(player.getLookAngle().scale(RANGE)),
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)).getLocation();
+        AABB box = new AABB(start, end).inflate(1.0D);
+        EntityHitResult hit = ProjectileUtil.getEntityHitResult(player.level(), player, start, end, box,
+                e -> e instanceof LivingEntity living && living.isAlive() && e.isPickable() && isFoe(player, living));
+        return hit == null ? null : (LivingEntity) hit.getEntity();
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        int lvl = getLevel(stack);
-        tooltip.add(Component.literal("Current Level: ").withStyle(ChatFormatting.GRAY)
-                .append(Component.literal(String.valueOf(lvl)).withStyle(ChatFormatting.AQUA)));
-        tooltip.add(Component.literal("Cost: ").withStyle(ChatFormatting.GRAY)
-                .append(Component.literal(getLpCost(lvl) + " LP").withStyle(ChatFormatting.RED)));
-        
+        tooltip.add(Component.translatable("tooltip." + BARMain.MOD_ID + ".lightning_charge", maxLevel())
+                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("tooltip." + BARMain.MOD_ID + ".lp_cost", getLpCost(1) + " - " + getLpCost(maxLevel()))
+                .withStyle(ChatFormatting.GRAY));
         super.appendHoverText(stack, level, tooltip, flag);
-    }
-
-    private static BlockHitResult raycast(Level level, Player player, double range) {
-        Vec3 start = player.getEyePosition(1.0F);
-        Vec3 end = endVec(player, range);
-        ClipContext ctx = new ClipContext(start, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player);
-        return level.clip(ctx);
-    }
-
-    private static Vec3 endVec(Player player, double range) {
-        Vec3 start = player.getEyePosition(1.0F);
-        Vec3 dir = player.getViewVector(1.0F);
-        return start.add(dir.scale(range));
-    }
-
-    private static void spawnLightning(ServerLevel level, double x, double y, double z, ServerPlayer cause) {
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
-        if (bolt == null) return;
-        bolt.moveTo(x, y, z);
-        bolt.setCause(cause);
-        level.addFreshEntity(bolt);
     }
 }

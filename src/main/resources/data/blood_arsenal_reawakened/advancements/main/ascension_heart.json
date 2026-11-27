@@ -1,0 +1,17 @@
+{
+  "parent": "blood_arsenal_reawakened:main/sanguine_heart",
+  "display": {
+    "icon": { "item": "blood_arsenal_reawakened:heart_of_ascension" },
+    "title": { "translate": "advancements.blood_arsenal_reawakened.ascension_heart.title" },
+    "description": { "translate": "advancements.blood_arsenal_reawakened.ascension_heart.description" },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": ["blood_arsenal_reawakened:heart_of_ascension"] }] }
+    }
+  }
+}
